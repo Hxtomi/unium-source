@@ -1,18 +1,23 @@
 # Unium
 
-A world loading and chunk generation mod for Minecraft 1.20.1 on Forge.
+Unium speeds up world loading and chunk generation in Minecraft.
 
-This repository contains the source for Unium 2.0.1.
+[Download on CurseForge](https://www.curseforge.com/minecraft/mc-mods/unium)
 
-## Installation
+## Versions
 
-Put the jar in the `mods` folder. Unium works on dedicated servers and in singleplayer.
+| Minecraft version | Status |
+| --- | --- |
+| 1.20.1 Forge | 2.0.1 available |
+| 1.21.1 NeoForge | 1.1 available. 2.0 in development |
+| Newer than 1.21.1 | Possible |
+| Older than 1.20.1 | Unlikely |
 
-Client installation is optional and adds distant terrain previews. These are temporary and are replaced when the real chunks arrive.
+This repository contains the Forge 1.20.1 source for Unium 2.0.1.
 
-Settings are in `config/unium-common.toml`.
+## Reporting bugs
 
-With C2ME installed Unium uses companion mode.
+[Open an issue](https://github.com/Hxtomi/unium-source/issues) with your modpack or mod list, Unium version, logs and steps to reproduce.
 
 ## Build
 
@@ -24,7 +29,7 @@ Requires JDK 17.
 
 On Windows use `gradlew.bat build`.
 
-The jar is written to `build/libs/unium-forge-1.20.1-2.0.1.jar`.
+The jar is written to `build/libs/`.
 
 ## License
 
