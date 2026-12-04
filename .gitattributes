@@ -1,0 +1,6 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+src/main/resources/** text eol=lf
+LICENSE text eol=lf

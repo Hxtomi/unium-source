@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="PolyForm Shield 1.0.0"
+
+[[mods]]
+modId="unium"
+version="${file.jarVersion}"
+displayName="Unium"
+authors="Norevy"
+description='''A powerful performance mod that accelerates world loading and chunk generation.'''
+
+[[dependencies.unium]]
+modId="forge"
+mandatory=true
+versionRange="[47.0.35,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.unium]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

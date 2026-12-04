@@ -1,0 +1,54 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.54'
+    id 'org.spongepowered.mixin' version '0.7.38'
+}
+
+version = '2.0.1'
+group = 'space.yuna.boost'
+base { archivesName = 'unium-forge-1.20.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+}
+
+mixin {
+    add sourceSets.main, 'unium.refmap.json'
+    config 'unium.mixins.json'
+}
+
+repositories {
+    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+}
+
+// Compile-only MixinExtras signatures are excluded from the jar.
+sourceSets { stubs }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    stubsCompileOnly 'org.spongepowered:mixin:0.8.5'
+    compileOnly sourceSets.stubs.output
+}
+
+tasks.named('jar', Jar).configure {
+    from('LICENSE')
+    manifest {
+        attributes([
+            'Specification-Title'   : 'unium',
+            'Specification-Vendor'  : "Norevy",
+            'Implementation-Title'  : 'Unium',
+            'Implementation-Version': project.version,
+            'MixinConfigs'          : 'unium.mixins.json'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+
+// Keep archive entry order and timestamps stable.
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }
